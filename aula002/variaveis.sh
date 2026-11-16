@@ -1,0 +1,3 @@
+teste='tobias'
+echo $teste
+
