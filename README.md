@@ -31,6 +31,30 @@ Para remover uma variável de ambiente com comando unset:
 unset VARIÁVEL
 ```
 
+### Aula 003 - Array - Variáveis de Ambiente com múltiplos valores
+
+Para criar uma arrays
+```sh
+NOME=(VAL_1 VAL_2 VAL_3 ...)
+```
+
+Adiciona um novo item a uma array:
+```sh
+NOME[ÍNDICE+1] # Na posição
+```
+
+Mostra valores do array:
+```sh
+echo ${NOME[ÍNDICE]} # Mostra somente um valor naquela posição.
+echo ${NOME[*]} # Mostra todos os valores do array.
+```
+
+Remove valores do array:
+```sh
+unset NOME[ÍNDICE] # Exclui um valor (daquela posição)
+unset NOME[*] # Exclui todo o array.
+```
+
 ## Informações adicionais
 
 

@@ -1,0 +1,10 @@
+#!/bin/bash
+
+frutas=(morango laranja mamao manga cupuaçu amora)
+
+frutas[2]=acerola
+unset frutas[4]
+
+echo ${frutas[4]}
+echo ${frutas[2]}
+
