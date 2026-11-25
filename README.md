@@ -137,5 +137,24 @@ os arquivos de inicialização locais do seu usuário, presentes no diretório h
 Esses arquivos locais são todos opcionais e podem ser personalizados pelo usuário para incluir variáveis de  
 ambiente e scripts de inicialização.  
 
+### Aula 006 - Criando scripts simples - comando echo
+
+A extensão `.sh` é opcional nos scripts.  
+
+Para dar permissão de execução a um script:
+```sh
+chmod a+x NOME_SCRIPT.sh
+```
+
+Após dar permissão, é possível executar o script digitando somente (sem bash, no início):
+```sh
+CAMINHO/NOME_SCRIPT.sh # Deve ter o cabeçalho do bash
+```
+
+Exibe uma mensagem, sem pular para a próxima linha:
+```sh
+echo -n "MENSAGEM"
+```
+
 ## Informações adicionais
 
