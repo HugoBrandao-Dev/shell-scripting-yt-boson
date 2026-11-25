@@ -88,6 +88,54 @@ Executa uma função
 NOME_FUNCAO # Não precisa de ()
 ```
 
-## Informações adicionais
+### Aula 005 - Arquivos de configuração profile, bashrc e outros
 
+O escopo de um arquivo é definido na forma como se inicializa o bash.  
+Há três formas de se iniciar o bash:
+1. Login padrão na inicialização;
+2. Interativo (o terminal, por exemplo);
+3. Não-interativo para rodar scripts.
+
+|Arquivo|Uso|
+|-----|-----|
+|`/etc/profile`|Arquivo de inicialização, executado durante o login e válido para todo o sistema; contém variáveis de ambiente e programas de inicialização.|
+|`/etc/bashrc` ou `etc_bash.bashrc`|Arquivo de inicialização, válido para todo o sistema executador pelo .bashrc do usuário para cada shell bash iniciado. Contém funções e aliases.|
+|`~/.bash_profile`|Se existir, será executado após `/etc/profile` durante o login.|
+|`~/.bash_login`|Se o `.bash_profile` não existe, será executado automaticamente durante o login.|
+|`~/.profile`|Se nenhum dos dois anteriores existirem, será executado automaticamente no login.|
+|`~/.bashrc`|Executado automaticamente quando o bash é iniciado interativamente.|
+|`~/.inputrc`|Contém variáveis e configuração do modo de operação do bash em relação às telas (vinculação).|
+|`~/.bash_logout`|Executado automaticamente no logout.|
+
+#### Shell de Login
+
+Quando iniciado, procura por quatro arquivos de inicialização para processar seus comandos, na seguinte ordem:
+1. `/etc/profile`
+2. `~/.bash_profile`
+3. `~/.bash_login`
+4. `~/.profile`
+
+#### Shell Interativo
+
+Quando o bash é iniciado, ele não processa o arquivo `/etc/profile`; em vez disso, ele tenta executar o arquivo  
+`.bashrc` no diretório do usuário atual.
+Aliases e funções personalizadas podem ser inseridos dentro de `.bashrc`.
+Também executa o arquivo global `/etc/bashrc`ou `/etc/bash.bashrc`, o qual configura algumas variáveis de ambiente  
+locais.
+
+#### Shell Não-Interativo
+
+Quando inicializado, ele verifica a variável de ambiente `BASH_ENV` para descobrir se há comandos de inicialização  
+a executar.
+Por padrão, o valor desta variável não é configurado.
+
+#### Resumo
+
+Quando você se loga no sistema Linux, o shell bash acessa o arquivo de inicialização `/etc/profile`, e também  
+os arquivos de inicialização locais do seu usuário, presentes no diretório home:
+`~/.bash_login`, `~/.profile` e `~/.bash_profile`.  
+Esses arquivos locais são todos opcionais e podem ser personalizados pelo usuário para incluir variáveis de  
+ambiente e scripts de inicialização.  
+
+## Informações adicionais
 
