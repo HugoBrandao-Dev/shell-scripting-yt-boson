@@ -156,5 +156,11 @@ Exibe uma mensagem, sem pular para a próxima linha:
 echo -n "MENSAGEM"
 ```
 
+### Aula 007 - Usando variáveis nos scripts
+
+Variáveis de usuário podem conter __até 20 caracteres__ no nome, e são _case-sensitive_.
+O shell __determina automaticamente__ o tipo das variáveis criadas.
+As variáveis criadas pelo usuário são __desalocadas__ quando termina a execução do script.
+
 ## Informações adicionais
 
