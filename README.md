@@ -162,5 +162,15 @@ Variáveis de usuário podem conter __até 20 caracteres__ no nome, e são _case
 O shell __determina automaticamente__ o tipo das variáveis criadas.
 As variáveis criadas pelo usuário são __desalocadas__ quando termina a execução do script.
 
+### Aula 008 - Redirecionar comandos para variáveis com a crase
+
+O uso da crase (backtick) permite capturar retorno de variáveis de ambiente para dentro de uma variável. Ainda  
+dentro da crase, dependendo do dado que se quer mostrar, é possível adicionar um formato de saída.  
+
+```sh
+arq=`date +%d%m%y%H%M` # Data com formato
+ls -la ./ > log_$arq
+```
+
 ## Informações adicionais
 
