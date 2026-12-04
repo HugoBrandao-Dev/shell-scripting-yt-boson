@@ -172,5 +172,24 @@ arq=`date +%d%m%y%H%M` # Data com formato
 ls -la ./ > log_$arq
 ```
 
+### Aula 009 - Redirecionamento de entrada e saída de dados
+
+`COMANDO > ARQUIVO` Envia a saída de um comando para um arquivo (__sobrescreve__).  
+`COMANDO >> ARQUIVO` __Acrescenta__ a saída e um comando a um arquivo.  
+
+`wc < ARQUIVO` O comando `wc` produz contagem de texto do arquivo, mostrando:
+* Número de linhas no texto;
+* Número de palavras;
+* Número de bytes.  
+
+Com o redirecionamento _inline_, os dados são redirecionados __na linha de comando__ em vez de um arquivo.
+```sh
+wc << EOF
+>COMANDO
+>COMANDO
+EOF
+```
+No comando acima, EOF (End Of File) pode ser __qualquer outra__ palavra.
+
 ## Informações adicionais
 
