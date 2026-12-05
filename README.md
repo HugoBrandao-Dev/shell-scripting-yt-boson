@@ -191,5 +191,23 @@ EOF
 ```
 No comando acima, EOF (End Of File) pode ser __qualquer outra__ palavra.
 
+### Aula 010 - Cálculos aritméticos simples no bash
+
+O __bash__ (não o bc) só trabalha com matemática de números inteiros. Sendo assim, retornará a __parte inteira__ de  
+uma conta.
+Para calcular algo usamos a notação `$[CALCULO]`.
+
+```sh
+var1=4
+var2=2
+
+result=$[$var1 * $var2]
+
+# retorna 8
+echo $result
+```
+
+É possível, também, mudar a ordem de prioridade através do uso de parênteses.
+
 ## Informações adicionais
 
