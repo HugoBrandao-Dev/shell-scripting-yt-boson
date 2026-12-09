@@ -209,5 +209,43 @@ echo $result
 
 É possível, também, mudar a ordem de prioridade através do uso de parênteses.
 
+### Aula 011 - Usando a calculadora bc em scripts
+
+Para usar a calculadora, usamos `bc`, e para sair usamos `quit`.  
+Pode ser usada diretamento no terminal ou em um arquivo.
+
+Para fazer calculos trazendo o ponto flutuante, usamos a variável `scale` que, por padrão, vem com o valor 0.  
+A variável `scale` informa quantas casas decimais é para retornar e é definida no início do cálculo/arquivo,  
+normalmente.
+
+```sh
+scale=4 # 4 casas decimais após a virgula
+```
+
+Para usar a bc em um script, usa a crase (backtick `) para rodar o comando e atriuir seu valor a uma variável:
+```sh
+var1=`echo "scale=2; 2/5" | bc`
+echo "Resultado: $var"
+```
+
+A técnica de scripts funciona bem para cálculos simples, mas em cálculos mais complexos é recomendável usar a técnica  
+do redirecionamento de entrada _inline_, que também é possível dentro do próprio script.
+```sh
+var1=6
+var2=4
+var3=2
+
+# IDENTIFICADOR - Marcam o início e o fim.
+result=`bc << IDENTIFICADOR
+scale=4
+a1=($var1 * $var2)
+b1=($var3 + $var1)
+a1+b1
+IDENTIFICADOR
+`
+
+echo "Resultado: $var4"
+```
+
 ## Informações adicionais
 
