@@ -271,3 +271,44 @@ O comando `exit` permite especificar um __status de saída__.
 exit 6
 ```
 
+### Aula 013 - Estrutura de decisão condicional if then else
+
+A "condição" do if no Shell Script é diferente das linguagem de programação, uma vez que usa o __valor do status__  
+de saída do comando para executar o bloco de comandos correspente.
+
+#### Simples
+
+```sh
+if STATUS_SAÍDA_COMANDO
+then
+    COMANDOS
+fi
+```
+__OU__
+```sh
+if STATUS_SAÍDA_COMANDO; then
+    COMANDOS
+fi
+```
+
+#### Composta
+
+```sh
+if STATUS_SAÍDA_COMANDO
+then
+    COMANDOS
+else
+    COMANDOS
+fi
+```
+__OU__
+```sh
+if STATUS_SAÍDA_COMANDO; then
+    COMANDOS
+else
+    COMANDOS
+fi
+```
+
+## Informações adicionais
+
