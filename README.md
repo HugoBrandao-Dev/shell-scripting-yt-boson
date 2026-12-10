@@ -247,5 +247,27 @@ IDENTIFICADOR
 echo "Resultado: $var4"
 ```
 
-## Informações adicionais
+### Aula 012 - Status de saída dos comandos e o comando exit
+
+Cada comando que roda no sheel usa um valor de status de saída para indicar ao shell que o __processo terminou__.  
+O status de saída é um inteiro entre __0__ e __255__.
+
+A variável especial `$?` armazena o valor do status de saída do __último comando__ executou.  
+O status de saída de um comando executado com __sucesso é 0 (zero)__; se houver algum erro, será um inteiro positivo.  
+
+|Código|Significado|
+|-----|-----|
+|`0`|Comando completado com sucesso|
+|`1`|Erro geral desconhecido|
+|`126`|O comando não pode ser executado (permissões)|
+|`127`|Comando não encontrado|
+|`130`|Comando finalizado com `Ctrl` + `c`|
+
+Para ver o código de status de um comando, digite `echo $?` logo após o término de sua execução.
+É possível alterar o último status código de status.
+O comando `exit` permite especificar um __status de saída__.
+```sh
+# Encerra com status de saída 6
+exit 6
+```
 
