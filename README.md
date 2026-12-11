@@ -222,7 +222,7 @@ normalmente.
 scale=4 # 4 casas decimais após a virgula
 ```
 
-Para usar a bc em um script, usa a crase (backtick `) para rodar o comando e atriuir seu valor a uma variável:
+Para usar a bc em um script, usa a crase (backtick \`) para rodar o comando e atriuir seu valor a uma variável:
 ```sh
 var1=`echo "scale=2; 2/5" | bc`
 echo "Resultado: $var"
@@ -329,6 +329,56 @@ else
     COMANDOS_3
 fi
 ```
+
+### Aula 015 - Comparações numéricas e de strings com comando test
+
+O comando `test` permite avaliar uma __condição__, que pode resultadar em um código de status de saída igual a __0__  
+ou igual a __1__.
+O `test` pode ser substituido por [], onde a __condição deve estar envolta em espaços__ (um de cada lado da condição).
+
+```sh
+if test CONDIÇÃO
+then
+    COMANDOS
+fi
+```
+__OU__
+```sh
+if [ CONDIÇÃO ]
+then
+    COMANDOS
+else
+    COMANDOS
+fi
+```
+
+O comando `test` pode avaliar três classes de condições:
+* Numéricas;
+* Strings;
+* Arquivos.
+
+#### Comparações numéricas
+
+|Significado||Shell Scripting|Equivalente em LPs\*|
+|-----|-----|-----|
+|Equal|n1 `-eq` n2|n1 `==` n2|
+|Not Equal|n1 `-ge` n2|n1 `>=` n2|
+|Greater Than|n1 `-gt` n2|n1 `>` n2|
+|Greater than or Equal|n1 `-le` n2|n1 `<=` n2|
+|Less Than|n1 `-lt` n2|n1 `<` n2|
+|Less than or Equal|n1 `-ne` n2|n1 `!=` n2|
+\* LPs - Linguagens de Programação.
+
+#### Comparações de strings
+
+|Shell Scripting|Descrição|
+|-----|-----|
+|str1 `=` str2|Verifica se são __iguais__|
+|str1 `!=` str2|Verifica se são __diferentes__|
+|str1 `<` str2|__Na ordem alfabética__ str1 vem __antes__ de str2|
+|str1 `>` str2|__Na ordem alfabética__ str1 vem __depois__ de str2|
+|`-n` str|Verifica se a string (str) tem comprimento __maior que zero__.|
+|`-z` str|Verifica se a string (str) tem comprimento __igual a zero__.|
 
 ## Informações adicionais
 
