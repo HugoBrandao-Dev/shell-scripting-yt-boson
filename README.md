@@ -359,14 +359,15 @@ O comando `test` pode avaliar três classes de condições:
 
 #### Comparações numéricas
 
-|Significado||Shell Scripting|Equivalente em LPs\*|
+|Significado|Shell Scripting|Equivalente em LPs\*|
 |-----|-----|-----|
 |Equal|n1 `-eq` n2|n1 `==` n2|
-|Not Equal|n1 `-ge` n2|n1 `>=` n2|
+|Greater than or Equal|n1 `-ge` n2|n1 `>=` n2|
 |Greater Than|n1 `-gt` n2|n1 `>` n2|
-|Greater than or Equal|n1 `-le` n2|n1 `<=` n2|
+|Less than or Equal|n1 `-le` n2|n1 `<=` n2|
 |Less Than|n1 `-lt` n2|n1 `<` n2|
-|Less than or Equal|n1 `-ne` n2|n1 `!=` n2|
+|Not Equal|n1 `-ne` n2|n1 `!=` n2|
+
 \* LPs - Linguagens de Programação.
 
 #### Comparações de strings
