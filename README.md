@@ -310,5 +310,25 @@ else
 fi
 ```
 
+### Aula 014 - Condicional aninhado if-then com elif
+
+#### Aninhada
+
+Em vez de ter de escrever declarações if-then separadas, você pode usar uma versão alternativa da seção else,  
+chamada `elif`.
+Apenas a primeira que retornar status de saída `0` terá a seção then correspondente executada.
+
+```sh
+if STATUS_SAÍDA_COMANDO_1
+then
+    COMANDOS_1
+elif STATUS_SAÍDA_COMANDO_2
+then
+    COMANDOS_2
+else
+    COMANDOS_3
+fi
+```
+
 ## Informações adicionais
 
