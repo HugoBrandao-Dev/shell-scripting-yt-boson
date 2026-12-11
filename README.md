@@ -376,8 +376,8 @@ O comando `test` pode avaliar três classes de condições:
 |-----|-----|
 |str1 `=` str2|Verifica se são __iguais__|
 |str1 `!=` str2|Verifica se são __diferentes__|
-|str1 `<` str2|__Na ordem alfabética__ str1 vem __antes__ de str2|
-|str1 `>` str2|__Na ordem alfabética__ str1 vem __depois__ de str2|
+|str1 `<` str2|__Na ordem alfabética__, str1 vem __antes__ de str2?|
+|str1 `>` str2|__Na ordem alfabética__, str1 vem __depois__ de str2?|
 |`-n` str|Verifica se a string (str) tem comprimento __maior que zero__.|
 |`-z` str|Verifica se a string (str) tem comprimento __igual a zero__.|
 
