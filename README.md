@@ -390,7 +390,7 @@ var2=''
 var3=
 ```
 
-### Aula 16 - Comparando os arquivos e diretórios com o comando teste
+### Aula 016 - Comparando os arquivos e diretórios com o comando teste
 
 As comparações de arquivos são o tipo de comparações mais poderosa e mais usadas em Shell Scripting.
 
@@ -420,6 +420,33 @@ tail -QTD_LINHAS ARQUIVO
 |-----|-----|-----|
 |CAMINHO\_1 `-nt` CAMINHO\_2|Verifica se CAMINHO\_1 é __mais novo__ que CAMINHO\_2.|nt = Newer Than|
 |CAMINHO\_1 `-ot` CAMINHO\_2|Verifica se CAMINHO\_1 é __mais antigo__ que CAMINHO\_2.|os = Older Than|
+
+### Aula 017 - Testar condições compostas com AND e OR (operadores lógicos)
+
+Mesmos símbolos das linguagens de programação (`&&` `||`).
+
+#### AND
+
+```sh
+
+# Cada um dos STATUS é resultado de uma condição.
+if [ STATUS ] && [ STATUS ]
+then
+    COMANDOS
+fi
+
+```
+
+#### OR
+
+```sh
+
+if [ STATUS ] || [ STATUS ]
+then
+    COMANDOS
+fi
+
+```
 
 ## Informações adicionais
 
