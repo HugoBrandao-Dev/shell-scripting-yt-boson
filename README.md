@@ -334,7 +334,7 @@ fi
 
 O comando `test` permite avaliar uma __condição__, que pode resultadar em um código de status de saída igual a __0__  
 ou igual a __1__.
-O `test` pode ser substituido por [], onde a __condição deve estar envolta em espaços__ (um de cada lado da condição).
+O `test` pode ser substituido por `[]`, onde a __condição deve estar envolta em espaços__ (um de cada lado da condição).
 
 ```sh
 if test CONDIÇÃO
@@ -359,6 +359,8 @@ O comando `test` pode avaliar três classes de condições:
 
 #### Comparações numéricas
 
+Só é possível ser feita entre __números inteiros__.
+
 |Significado|Shell Scripting|Equivalente em LPs\*|
 |-----|-----|-----|
 |Equal|n1 `-eq` n2|n1 `==` n2|
@@ -380,6 +382,13 @@ O comando `test` pode avaliar três classes de condições:
 |str1 `>` str2|__Na ordem alfabética__, str1 vem __depois__ de str2?|
 |`-n` str|Verifica se a string (str) tem comprimento __maior que zero__.|
 |`-z` str|Verifica se a string (str) tem comprimento __igual a zero__.|
+
+Formas de se criar uma variável __vazia__:
+```sh
+var1=""
+var2=''
+var3=
+```
 
 ## Informações adicionais
 
