@@ -390,5 +390,36 @@ var2=''
 var3=
 ```
 
+### Aula 16 - Comparando os arquivos e diretórios com o comando teste
+
+As comparações de arquivos são o tipo de comparações mais poderosa e mais usadas em Shell Scripting.
+
+Para pergarmos as últimas linhas de um arquivo, usamos o comando `tail`.
+```sh
+# - é obrigatório
+tail -QTD_LINHAS ARQUIVO
+```
+
+#### Opções de verificação
+
+|Verificação|Descrição|
+|-----|-----|
+|`-e` CAMINHO|Verifica se o caminho existe.|
+|`-d` CAMINHO|Verifica se o caminho existe e se pertence a um __diretório__.|
+|`-f` CAMINHO|Verifica se o caminho existe e se pertence a um __arquivo__.|
+|`-s` CAMINHO|Verifica se o caminho existe e não está vazio.|
+|`-r` CAMINHO|Verifica se o caminho existe e se possui __permissão de leitura__ para o usuário atual.|
+|`-w` CAMINHO|Verifica se o caminho existe e tem __permissão de escrita__.|
+|`-x` CAMINHO|Verifica se o caminho existe e tem __permissão de execução__.|
+|`-O` CAMINHO|Verifica se o caminho existe e é propriedade do usuário atual.|
+|`-G` CAMINHO|Verifica se o caminho existe e seu grupo padrão é o mesmo do usuário atual.|
+
+#### Opções de comparação
+
+|Comparação|Descrição|Significado|
+|-----|-----|-----|
+|CAMINHO\_1 `-nt` CAMINHO\_2|Verifica se CAMINHO\_1 é __mais novo__ que CAMINHO\_2.|nt = Newer Than|
+|CAMINHO\_1 `-ot` CAMINHO\_2|Verifica se CAMINHO\_1 é __mais antigo__ que CAMINHO\_2.|os = Older Than|
+
 ## Informações adicionais
 
