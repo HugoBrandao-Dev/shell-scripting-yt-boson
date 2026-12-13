@@ -400,6 +400,8 @@ Para pergarmos as últimas linhas de um arquivo, usamos o comando `tail`.
 tail -QTD_LINHAS ARQUIVO
 ```
 
+Para exibir comandos com `whoami` e `username` nas mensagens, usamos `$()`.
+
 #### Opções de verificação
 
 |Verificação|Descrição|
@@ -467,6 +469,44 @@ esac
 
 `|` significa que pode ser __um dos dois__.  
 Para indicar o valor _default_, usamos `*)`.
+
+### Aula 019 - Estrutura de Repetição for (loop)
+
+```sh
+for IDENTIFICADOR in LISTA
+do
+    COMANDOS
+done
+```
+
+LISTA - Caso seja um valor literal e tenha uma palavra composta, usamos aspas para aglutinar a palavra. Ex.: `"pão de  
+queijo"`. Pode usar as simples, também.
+
+Em palavras compostas em listas, usamos aspas devido ao IFS (_Internal Field Separator_), a qual define uma lista de  
+caracteres que o shell bash usa como separadores de campos.  
+São eles, por padrão: __espaço__, __tabulação__, e ___newline___. É possível alterar essa lista de separadores.  
+
+```sh
+# arq1 já deve existir.
+arquivo=/home/lubuntuhugo/arq1
+
+# Salva os valores antigos.
+IFS.OLD=$IFS
+
+# Troca os valores padrão.
+IFS=$'\n'
+
+for nome in `cat $arquivo`
+do
+    echo "O nome é: $nome"
+done
+
+# Restaura os valores padrão.
+IFS=$IFS.OLD
+```
+
+O `./` é relativo ao diretório __de onde__ se está tentando executar o arquivo .sh e não ao local do arquivo `.sh`.  
+Sendo  assim, ao tentar executar um arquivo `.sh` que está dentro de uma subpasta e que usa outro arquivo que está nessa mesma pasta através do `./`, tal comando pegará a referência da pasta atual.
 
 ## Informações adicionais
 
