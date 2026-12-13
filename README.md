@@ -448,5 +448,25 @@ fi
 
 ```
 
+### Aula 018 - Comando case - teste de múltiplas condições
+
+O comando `case` compara o valor de uma __variável__ ou __expressão__ com os valores da lista criada.
+
+```sh
+case VAR_EXP in
+    VALOR_1)
+        COMANDOS_1;;
+    VALOR_2)
+        COMANDOS_2;;
+    VALOR_3 | VALOR_4) # Um dos dois
+        COMANDOS_3;;
+    *) # Default
+        COMANDOS_4;;
+esac
+```
+
+`|` significa que pode ser __um dos dois__.  
+Para indicar o valor _default_, usamos `*)`.
+
 ## Informações adicionais
 
