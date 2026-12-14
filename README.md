@@ -514,11 +514,22 @@ mesma pasta através do `./`, tal comando pegará a referência da pasta atual.
 ```sh
 while STATUS
 do
-    COMANDOS # Não esquecer o incremento ou decremento
+    COMANDOS # Não esquecer o incremento ou decremento.
 done
 ```
 
 Para o __cálculo__ do incremento ou decremento, usou-se `$[]`.
+
+### Aula 021 - Estrutura de Repetição Until (loop)
+
+```sh
+until STATUS
+do
+    COMANDOS # Não esquecer o incremento ou decremento.
+done
+```
+
+"until" = "até"
 
 ## Informações adicionais
 
