@@ -491,7 +491,7 @@ São eles, por padrão: __espaço__, __tabulação__, e ___newline___. É possí
 arquivo=/home/lubuntuhugo/arq1
 
 # Salva os valores antigos.
-IFS.OLD=$IFS
+IFS_OLD=$IFS
 
 # Troca os valores padrão.
 IFS=$'\n'
@@ -502,7 +502,7 @@ do
 done
 
 # Restaura os valores padrão.
-IFS=$IFS.OLD
+IFS=$IFS_OLD
 ```
 
 O `./` é relativo ao diretório __de onde__ se está tentando executar o arquivo .sh e não ao local do arquivo `.sh`.  
