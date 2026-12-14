@@ -505,9 +505,9 @@ done
 IFS=$IFS_OLD
 ```
 
-O `./` é relativo ao diretório __de onde__ se está tentando executar o arquivo .sh e não ao local do arquivo `.sh`.  
-Sendo  assim, ao tentar executar um arquivo `.sh` que está dentro de uma subpasta e que usa outro arquivo que está nessa  
-mesma pasta através do `./`, tal comando pegará a referência da pasta atual.
+O `./` é relativo ao diretório __de onde__ se está tentando executar o arquivo .sh e não ao local do arquivo `.sh`. Sendo 
+assim, ao tentar executar um arquivo `.sh` que está dentro de uma subpasta e que usa outro arquivo que está nessa mesma 
+pasta através do `./`, tal comando pegará a referência da pasta atual.
 
 ### Aula 020 - Estrutura de Repetição While (loop)
 
