@@ -531,5 +531,14 @@ done
 
 "until" = "até"
 
+### Aula 022 - Laço for no estilo linguagem C
+
+```sh
+for (( i=INICIO; CONDICAO; FACA ))
+do
+    COMANDOS
+done
+```
+
 ## Informações adicionais
 
