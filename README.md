@@ -343,6 +343,7 @@ then
 fi
 ```
 __OU__
+
 ```sh
 if [ CONDIÇÃO ]
 then
@@ -351,7 +352,6 @@ else
     COMANDOS
 fi
 ```
-
 O comando `test` pode avaliar três classes de condições:
 * Numéricas;
 * Strings;
@@ -539,6 +539,22 @@ do
     COMANDOS
 done
 ```
+
+### Aula 023 - Ler dados do teclado - Parâmetros de linha de comando
+
+É passado na linha de chamada do script.
+São chamados de __parâmetros posicionais__ e são acessados através de seus __índices__. Sendo:
+
+|Valor(es)|Descrição|
+|-----|-----|
+|`$0`|O próprio script.|
+|`$1`...`$9`|Valores acessíveis e __menores que 10__.|
+|`$(10)`...`$(n)`|Valores acessíveis e __maiores que 9__.|
+|`$#`|Guarda a __quantidade__ de parâmetros da linha de comando.|
+
+
+Exemplo:
+`bash ./forEstiloC.sh 10`
 
 ## Informações adicionais
 
