@@ -552,9 +552,22 @@ São chamados de __parâmetros posicionais__ e são acessados através de seus _
 |`$(10)`...`$(n)`|Valores acessíveis e __maiores que 9__.|
 |`$#`|Guarda a __quantidade__ de parâmetros da linha de comando.|
 
-
 Exemplo:
 `bash ./forEstiloC.sh 10`
+
+### Aula 024 - Ler dados do teclado - Comando shift (deslocamento)
+
+Ao usar o comando `shift`, rebaixa-se cada parâmetro em um posição, de modo que o valor da variável `$3` é movido para `$2`e `$2` é movido para `$1` e o valor `$1` é __descartado__.
+
+```sh
+i=1
+while [ -n "$1" ]
+do
+    echo "O parâmetro $i tem o valor: $1"
+    i=$[ $i + 1 ]
+    shift
+done
+```
 
 ## Informações adicionais
 
