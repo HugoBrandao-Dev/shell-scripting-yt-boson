@@ -569,5 +569,10 @@ do
 done
 ```
 
+### Aula 025 - Ler dados do teclado - Opções de linha de comando
+
+Opções são letras precedidas por um hífen que alteram o comportamento de um comando.
+Para processar opções passadas ao script, vamos usar combinação dos comandos `case` e `shift`.
+
 ## Informações adicionais
 
