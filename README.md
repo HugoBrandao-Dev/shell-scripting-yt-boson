@@ -574,5 +574,67 @@ done
 Opções são letras precedidas por um hífen que alteram o comportamento de um comando.
 Para processar opções passadas ao script, vamos usar combinação dos comandos `case` e `shift`.
 
+### Aula 026 - Comando read - Ler dados do teclado e de arquivos
+
+#### Comando `reply`
+
+A variável não precisa ser criada  antes.
+Caso uma variável não seja passada, o valor será colocado na variável de ambiente `reply`.
+
+#### Comando `printf`
+
+`printf` também pode ser usado para exibir uma mensagem na tela, assim como o comando `echo`. Os comandos abaixo são
+equivalentes:  
+`printf "Olá, mundo!"`  
+`echo "Olá, mundo!"`
+
+Principais diferenças entre `printf`e `echo`:
+|Característica|`echo`|`printf`|
+|------|-----|-----|
+|Quebra de linha|Adiciona automaticamente ao final um `\n`|Não adiciona o `\n`|
+|Formatação|Apenas concatena e imprime texto|Suporta especificadores (`%s`, `%d` e `%.2f`), alinhamento e largura|
+|Portabilidade|Inconsistente entre shell (Bash, Dash, Zsh) e sistemas (Linux vs. macOS|Padronizado pelo POSIX; funciona igualmente em praticamente qualquer ambiente.|
+|Flags e escapes|Interpreação de `-n`, `-e` e `\t` varia conforme o shell|Interpreta escapes (`\n`, `\t`) de forma previsível na string de formato|
+
+#### Read com texto
+
+`read -p TEXTO` - Permite escrever um texto e já esperar uma entrada de dados do usuário.
+
+#### Colocando o timer no read
+
+É possível usar um timer junto com o `read`, basta utilizar a opção `-t`.  
+`read -t TEMPO_SEGUNDOS`
+
+#### Quantidade de caracteres informados
+
+É possível ler uma quantidade fixa de caracteres, basta usar `-n`, seguido (junto) da quantidade a ser passada. Não sendo
+necessário passar pressionar `Enter`.  
+`read -n10 resposta` - espera 10 caracteres.
+
+#### Esconder entrada
+
+Para que, enquanto o usuário digita na tela, não apareça o que está sendo digitado, usamos a opção `-s` no `read`.  
+`read -s VARIÁVEL`
+
+```sh
+printf "Digite sua senha: "
+read -s senha
+echo
+echo "A senha digitada foi $senha"
+```
+
+#### `read` + `cat`
+
+O comando read também pode ser usado para ler as linhas de um arquivo.
+
+```sh
+cont=1
+cat nomes.txt | while read l # l é o representa a linha.
+do
+    echo "Linha $cont: $l"
+    cont=$[ $cont + 1 ]
+done
+```
+
 ## Informações adicionais
 
