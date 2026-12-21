@@ -636,5 +636,47 @@ do
 done
 ```
 
+### Aula 027 - Criando caixas de diálogo TUI com whiptail no Linux
+
+TUI - Text User Interface.
+`whiptail` permite a criação de caixas de diálogo em `shell`.
+
+Exemplo de estrutura onde as opções (descritas logo em seguida) são usadas:  
+`whiptail --title "TITULO_JANELA" OPÇÃO "MENSAGEM_CORPO" --fp TAMANHO_LINHAS TAMANHO_COLUNAS`
+
+Principais opções do `whiptail`:
+|Opção|Descrição|
+|-----|-----|
+|`--msgbox`|Exibe uma caixa de mensagem só com o botão `OK`.|
+|`--yesno`|Exibe uma caixa de mensagem com os botões `Sim` e `Não`.|
+|`--infobox`|Exibe uma caixa de informação. Não tem um botão para sair, sendo necessário pressionar `Enter` até desaparecer para cima.|
+|`--inputbox`|Exibe uma caixa de entrada de dados pelo teclado. Possui, também, dois botões. Sua estrutura muda consideravelmente, __ver o arquivo do script__. Ver também o subtópico dessa seção: "File Descriptors".|
+|`--checklist`|Exibe uma série de itens e permite seleções múltiplas. Também se diferencia consideravelmente, __ver o script__.|
+
+Subopções do `--yes-no`:
+|Subopção|Descrição|
+|-----|-----|
+|`--yes-button`|Renomeia o __primeiro__ botão|
+|`--no-button`|Renomeia o __segundo__ botão|
+
+Exemplo de estrutura onde as subopções são usadas:  
+`whiptail --title "TITULO_JANELA" --yes-button "NOVO_YES" --no-button "NOVO_NO" --yesno "MENSAGEM" --fb TAMANHO_LINHA TAMANHO-COLUNA`
+
+Para opções que exibam uma tela com __mais__ de um botão:
+* O __primeiro__ retorna o valor `0`;
+* O __segundo__ retorna o valor `1`.
+Sendo possível usar esses valores dentro de uma __estrutura condicionais__.
+
+Quando o whiptail começa a ficar grande, é possível usar a `\` para indicar continuação do comando (ver o script 
+`--checklist`).
+
+#### File Descriptors
+
+Usados junto com o `--inpubox`.
+Redirecionam o __erro padrão para a saída padrão (console)__, onde, por padrão, o whiptail direciona a saída dos dados para o erro padrão.
+Servem, também, para descrever:
+* Os arquivos abertos;
+* Para onde vão os dados gerados dentro do arquivo.
+
 ## Informações adicionais
 
