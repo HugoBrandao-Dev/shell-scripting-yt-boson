@@ -195,7 +195,7 @@ No comando acima, EOF (End Of File) pode ser __qualquer outra__ palavra.
 
 O __bash__ (não o bc) só trabalha com matemática de números inteiros. Sendo assim, retornará a __parte inteira__ de  
 uma conta.
-Para calcular algo usamos a notação `$[CALCULO]`.
+Para calcular algo usamos a notação `$[ CALCULO ]`.
 
 ```sh
 var1=4
@@ -288,6 +288,27 @@ __OU__
 ```sh
 if STATUS_SAÍDA_COMANDO; then
     COMANDOS
+fi
+```
+
+Para casos onde há mais de uma condição a ser válido, fazendo o uso de operadores lógicos (`||` e `&&`), usamos:  
+```sh 
+if [ CONDIÇÃO ] OPERADOR [ CONDIÇÃO ]
+then
+    COMANDOS
+else
+    COMANDOS
+fi
+```
+
+Exemplo: Verificar se um valor está dentro de um intervalo ([20,30]).
+```sh
+numero=23
+if [ $numero -ge 20 ] && [ $numero -le 30 ]
+then
+    echo "Valor válido"
+else
+    echo "Valor inválido"
 fi
 ```
 
@@ -677,6 +698,24 @@ Redirecionam o __erro padrão para a saída padrão (console)__, onde, por padr�
 Servem, também, para descrever:
 * Os arquivos abertos;
 * Para onde vão os dados gerados dentro do arquivo.
+
+### Aula 028 - Criando funções em scripts, parte 01
+
+Podemos criar uma função fazendo uso, ou não, da palavra reservada `function`.
+
+Sintaxe básica:
+```sh
+function NOME {
+    COMANDOS
+}
+
+# Outra forma
+
+NOME() {
+    COMANDOS
+}
+
+```
 
 ## Informações adicionais
 
