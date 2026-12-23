@@ -674,7 +674,7 @@ Principais opções do `whiptail`:
 |`--inputbox`|Exibe uma caixa de entrada de dados pelo teclado. Possui, também, dois botões. Sua estrutura muda consideravelmente, __ver o arquivo do script__. Ver também o subtópico dessa seção: "File Descriptors".|
 |`--checklist`|Exibe uma série de itens e permite seleções múltiplas. Também se diferencia consideravelmente, __ver o script__.|
 
-Subopções do `--yes-no`:
+Subopções do `--yesno`:
 |Subopção|Descrição|
 |-----|-----|
 |`--yes-button`|Renomeia o __primeiro__ botão|
@@ -715,6 +715,40 @@ NOME() {
     COMANDOS
 }
 
+```
+
+### Aula 029 - Criando caixas de dialog TUI com `dialog`
+
+Também permite a criação de caixas de diálogo. São usados na instalação de distros linux, software/aplicativos e pacotes.  
+Ele __não__ vem instalado por padrão. Para instalá-lo:
+```sh
+sudo apt install dialog
+```
+
+As maiores diferenças, com relação ao `whiptail` estão no nome da chamada e no dimensionamento da janela.  
+
+Os _widgets_ são as caixas de diálogo (serve tanto para o `whiptail` quanto para o `dialog`). Suas saídas são:
+* `stderr` - __padrão__;
+* `stdout` - código de status (mesmo sistema do `whiptail`).
+
+Mesmas opções do `whiptail` e acrescentando as seguintes:
+|Opção|Descrição|
+|-----|-----|
+|`--textbox`|Permite mostrar uma grande quantidade de informações dentro de uma janela.|
+|`--menu`|Exibe um menu de seleção de item, que retorna a posição na qual o item selecionado está.|
+|`--calendar`|Exibe um calendário para seleção de data|
+
+Subopções do `dialog`:
+|Subopção|Descrição|
+|-----|-----|
+|`--stdout`|Colocado no __final__ do comando e serve para __modificar a saída padrão__. Nem todos os comandos o usam.|
+
+Ao colocar o comando `sleep` no final do dialog, sinalizamos que a caixa de diálogo deve durar um determinado tempo - em 
+segundos-. Já o `clear` vai limpar a tela. Ex.:
+```sh
+dialog \
+    --title "Sucesso" \
+    --infobox "Operação Concluída" 5 35; sleep 4; clear
 ```
 
 ## Informações adicionais
