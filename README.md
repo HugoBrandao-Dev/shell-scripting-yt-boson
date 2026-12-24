@@ -751,5 +751,15 @@ dialog \
     --infobox "Operação Concluída" 5 35; sleep 4; clear
 ```
 
+### Aula 030 - Declaração break - encerrando loops prematuramente
+
+Uma outra forma de utilizar o comando for é:
+```sh
+for num in 1 2 3 4 5 6 7 8 9 10
+do
+    echo "Número: $num"
+done
+```
+
 ## Informações adicionais
 
