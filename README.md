@@ -761,5 +761,42 @@ do
 done
 ```
 
+### Aula 031 - Comando printf - exibir saída formatada em scripts do Shell no Linux
+
+Exemplo com saída formatada:
+```sh
+# Sábado vai para o primeiro %s e 11:00 vai para o segundo %s.
+printf "Dia da semana: %s\nHorário %s\n" Sábado 11:00
+```
+
+Principais __especificadores__:
+|Especificador|Uso|
+|-----|-----|
+|`%d`|Inteiro decimal __com__ sinal.|
+|`%u`|Inteiro decimal __sem__ sinal.|
+|`%f`|Ponto flutuante, já com __arredondamento__.|
+|`%c`|Caractere único.|
+|`%s`|Argumento como string.|
+|`%%`|Escopo para `%`.|
+
+Especificador com ponto flutuante que exibe somente __4 casas decimais__:
+```sh
+# Usa-se a , para o casas decimais.
+printf "O valor de pi é %.4f\n" 3,14159265359
+
+# O comando abaixo é equivalente ao de cima, mas permite com que a precisão possa estar em uma variável.
+printf "O valor de pi é %.*f\n" 4 3,14159265359
+```
+
+Diretivas de largura:
+|Diretiva/Exemplo|Descrição|
+|-----|-----|
+|`%15s`|String com 15 posições, contando com a string. __Preenche com espaço__ o que restou, alinhado o texto à __direta__.|
+|`%-15s`|Mesma que a de cima, mas alinha à __esquerda__.|
+
+Sintaxe básica:  
+`%<<FLAG>><<LARGURA>><<.PRECISÃO>><<ESPECIFICADOR>>`
+Da sintaxe acima, somente `%` e ESPECIFICADOR são __obrigatórios__.
+
 ## Informações adicionais
 
